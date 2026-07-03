@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adhésion — LNA France-Liban</title>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --cedar: #1e4d3f;
+    --cedar-dark: #123328;
+    --mediterranean: #1c4e73;
+    --sand: #f6f1e7;
+    --terracotta: #c1652f;
+    --ink: #1a1a17;
+    --paper: #fffdf8;
+    --line: rgba(26,26,23,0.12);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px 80px;}
+
+  /* HERO */
+  header.hero{
+    background:linear-gradient(160deg, var(--cedar) 0%, var(--cedar-dark) 65%, var(--mediterranean) 100%);
+    color:var(--paper);
+    padding:64px 24px 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    right:-60px; top:-60px;
+    width:260px;height:260px;
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:50%;
+  }
+  .hero-inner{max-width:720px;margin:0 auto;position:relative;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--terracotta);font-weight:600;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--terracotta);}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(30px,5vw,44px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    max-width:11ch;
+  }
+  .hero-sub{
+    margin-top:18px;
+    font-size:16px;
+    color:rgba(255,253,248,0.82);
+    max-width:46ch;
+  }
+  .bridge-line{
+    margin-top:32px;
+    display:flex;align-items:center;gap:10px;
+    font-size:13px;color:rgba(255,253,248,0.65);
+  }
+  .bridge-line .dot{width:6px;height:6px;border-radius:50%;background:var(--terracotta);}
+
+  /* FORM CARD */
+  main{margin-top:-32px;}
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 20px 50px -20px rgba(18,51,40,0.25);
+    padding:40px 32px;
+  }
+  @media(max-width:520px){ .card{padding:28px 20px;} }
+
+  .section-title{
+    font-family:'Fraunces',serif;
+    font-size:19px;font-weight:600;
+    margin:0 0 4px;
+    color:var(--cedar-dark);
+  }
+  .section-desc{font-size:13.5px;color:rgba(26,26,23,0.55);margin-bottom:22px;}
+
+  fieldset{border:none;margin-bottom:36px;}
+  fieldset:last-of-type{margin-bottom:0;}
+
+  .field{margin-bottom:20px;}
+  label{
+    display:block;font-size:13.5px;font-weight:600;
+    margin-bottom:7px;color:var(--ink);
+  }
+  label .req{color:var(--terracotta);margin-left:2px;}
+  label .opt{font-weight:400;color:rgba(26,26,23,0.4);font-size:12px;margin-left:4px;}
+
+  input[type=text], input[type=email], input[type=tel], input[type=date], textarea, select{
+    width:100%;
+    padding:11px 13px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    background:var(--paper);
+    color:var(--ink);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus, select:focus{
+    outline:none;
+    border-color:var(--cedar);
+    box-shadow:0 0 0 3px rgba(30,77,63,0.12);
+  }
+  textarea{resize:vertical;min-height:88px;}
+
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:520px){.row2{grid-template-columns:1fr;}}
+
+  .choice-grid{display:flex;flex-wrap:wrap;gap:9px;}
+  .choice{
+    position:relative;
+  }
+  .choice input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;}
+  .choice span{
+    display:inline-block;
+    padding:9px 15px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    font-size:13.5px;
+    color:var(--ink);
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .choice input:checked + span{
+    background:var(--cedar);
+    border-color:var(--cedar);
+    color:var(--paper);
+  }
+  .choice input:focus-visible + span{
+    box-shadow:0 0 0 3px rgba(30,77,63,0.25);
+  }
+
+  .consent{
+    display:flex;gap:11px;align-items:flex-start;
+    background:rgba(30,77,63,0.05);
+    border:1px solid rgba(30,77,63,0.15);
+    border-radius:10px;
+    padding:16px;
+    margin-top:8px;
+  }
+  .consent input{margin-top:3px;width:16px;height:16px;accent-color:var(--cedar);flex-shrink:0;}
+  .consent p{font-size:12.5px;color:rgba(26,26,23,0.7);line-height:1.5;}
+
+  .submit-btn{
+    width:100%;
+    padding:15px;
+    background:var(--cedar);
+    color:var(--paper);
+    border:none;
+    border-radius:9px;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:0.01em;
+    cursor:pointer;
+    transition:background .15s, transform .1s;
+    margin-top:8px;
+  }
+  .submit-btn:hover{background:var(--cedar-dark);}
+  .submit-btn:active{transform:scale(0.99);}
+  .submit-btn:disabled{opacity:0.6;cursor:not-allowed;}
+
+  .error-msg{
+    font-size:12.5px;color:var(--terracotta);margin-top:5px;display:none;
+  }
+  .field.invalid input, .field.invalid textarea{border-color:var(--terracotta);}
+  .field.invalid .error-msg{display:block;}
+
+  .footer-note{
+    text-align:center;
+    font-size:12px;
+    color:rgba(26,26,23,0.4);
+    margin-top:28px;
+  }
+
+  /* SUCCESS STATE */
+  .success-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:56px 32px;
+    text-align:center;
+    box-shadow:0 20px 50px -20px rgba(18,51,40,0.25);
+  }
+  .success-icon{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--cedar);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 22px;
+  }
+  .success-card h2{
+    font-family:'Fraunces',serif;font-size:24px;font-weight:600;
+    color:var(--cedar-dark);margin-bottom:10px;
+  }
+  .success-card p{color:rgba(26,26,23,0.6);font-size:14.5px;max-width:38ch;margin:0 auto 26px;}
+  .ref-code{
+    display:inline-block;font-family:monospace;font-size:13px;
+    background:var(--sand);padding:8px 14px;border-radius:6px;
+    color:var(--cedar-dark);letter-spacing:0.03em;
+  }
+
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Formulaire d'adhésion</div>
+    <h1>Rejoindre LNA France-Liban</h1>
+    <p class="hero-sub">Une seule communauté, deux rives. Complétez ce formulaire pour officialiser votre adhésion au mouvement.</p>
+    <div class="bridge-line"><span class="dot"></span> Paris — Beyrouth</div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <form id="membershipForm" class="card" novalidate>
+
+    <fieldset>
+      <legend class="section-title">Identité</legend>
+      <p class="section-desc">Renseignements civils du futur adhérent.</p>
+
+      <div class="row2">
+        <div class="field">
+          <label for="nom">Nom<span class="req">*</span></label>
+          <input type="text" id="nom" name="nom" required>
+          <div class="error-msg">Veuillez indiquer votre nom.</div>
+        </div>
+        <div class="field">
+          <label for="prenom">Prénom<span class="req">*</span></label>
+          <input type="text" id="prenom" name="prenom" required>
+          <div class="error-msg">Veuillez indiquer votre prénom.</div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="naissance">Date de naissance<span class="req">*</span></label>
+          <input type="date" id="naissance" name="naissance" required>
+          <div class="error-msg">Veuillez indiquer votre date de naissance.</div>
+        </div>
+        <div class="field">
+          <label for="profession">Profession<span class="opt">(optionnel)</span></label>
+          <input type="text" id="profession" name="profession">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Nationalité<span class="req">*</span></label>
+        <div class="choice-grid" id="nationaliteGroup">
+          <label class="choice"><input type="radio" name="nationalite" value="Française"><span>Française</span></label>
+          <label class="choice"><input type="radio" name="nationalite" value="Libanaise"><span>Libanaise</span></label>
+          <label class="choice"><input type="radio" name="nationalite" value="Franco-libanaise"><span>Franco-libanaise</span></label>
+          <label class="choice"><input type="radio" name="nationalite" value="Autre"><span>Autre</span></label>
+        </div>
+        <div class="error-msg" id="nationaliteError">Veuillez sélectionner une nationalité.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="section-title">Coordonnées</legend>
+      <p class="section-desc">Comment le mouvement peut vous contacter.</p>
+
+      <div class="field">
+        <label for="adresse">Adresse postale<span class="opt">(optionnel)</span></label>
+        <textarea id="adresse" name="adresse" placeholder="Numéro, rue"></textarea>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="ville">Ville<span class="opt">(optionnel)</span></label>
+          <input type="text" id="ville" name="ville">
+        </div>
+        <div class="field">
+          <label for="codepostal">Code postal<span class="opt">(optionnel)</span></label>
+          <input type="text" id="codepostal" name="codepostal">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="email">E-mail<span class="req">*</span></label>
+          <input type="email" id="email" name="email" required>
+          <div class="error-msg">Veuillez indiquer une adresse e-mail valide.</div>
+        </div>
+        <div class="field">
+          <label for="telephone">Téléphone<span class="req">*</span></label>
+          <input type="tel" id="telephone" name="telephone" required placeholder="+33 6 00 00 00 00">
+          <div class="error-msg">Veuillez indiquer votre numéro de téléphone.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="section-title">Engagement</legend>
+      <p class="section-desc">Votre implication au sein du mouvement.</p>
+
+      <div class="field">
+        <label>Comment avez-vous connu le mouvement ?<span class="opt">(optionnel)</span></label>
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="connaissance" value="Réseaux sociaux"><span>Réseaux sociaux</span></label>
+          <label class="choice"><input type="radio" name="connaissance" value="Bouche à oreille"><span>Bouche à oreille</span></label>
+          <label class="choice"><input type="radio" name="connaissance" value="Événement"><span>Événement</span></label>
+          <label class="choice"><input type="radio" name="connaissance" value="Presse"><span>Presse</span></label>
+          <label class="choice"><input type="radio" name="connaissance" value="Autre"><span>Autre</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="motivation">Pourquoi souhaitez-vous adhérer ?<span class="opt">(optionnel)</span></label>
+        <textarea id="motivation" name="motivation" placeholder="Quelques mots sur votre motivation..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Souhaitez-vous vous impliquer bénévolement ?<span class="opt">(optionnel)</span></label>
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="benevolat" value="Oui"><span>Oui</span></label>
+          <label class="choice"><input type="radio" name="benevolat" value="Non"><span>Non</span></label>
+          <label class="choice"><input type="radio" name="benevolat" value="À discuter"><span>À discuter</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Domaine d'implication souhaité<span class="opt">(optionnel, plusieurs choix possibles)</span></label>
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="domaine" value="Communication"><span>Communication</span></label>
+          <label class="choice"><input type="checkbox" name="domaine" value="Terrain"><span>Terrain</span></label>
+          <label class="choice"><input type="checkbox" name="domaine" value="Organisation d'événements"><span>Organisation d'événements</span></label>
+          <label class="choice"><input type="checkbox" name="domaine" value="Traduction"><span>Traduction</span></label>
+          <label class="choice"><input type="checkbox" name="domaine" value="Relations Liban"><span>Relations Liban</span></label>
+          <label class="choice"><input type="checkbox" name="domaine" value="Autre"><span>Autre</span></label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <div class="consent">
+        <input type="checkbox" id="rgpd" name="rgpd" required>
+        <p>
+          <label for="rgpd" style="display:inline;font-weight:600;margin:0;">J'accepte<span class="req">*</span></label>
+          que les informations renseignées ci-dessus soient utilisées par LNA France-Liban dans le cadre du traitement de ma demande d'adhésion, conformément au RGPD.
+        </p>
+      </div>
+      <div class="error-msg" id="rgpdError">Ce consentement est requis pour finaliser votre adhésion.</div>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">Envoyer ma demande d'adhésion</button>
+  </form>
+
+  <div class="success-card hidden" id="successCard">
+    <div class="success-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h2>Demande envoyée</h2>
+    <p>Merci ! Votre demande d'adhésion a bien été enregistrée. Le mouvement reviendra vers vous prochainement par e-mail.</p>
+    <span class="ref-code" id="refCode"></span>
+  </div>
+
+  <p class="footer-note">LNA France-Liban — Formulaire d'adhésion</p>
+
+</main>
+</div>
+
+<script>
+const EMAILJS_SERVICE_ID = 'service_3sraori';
+const EMAILJS_TEMPLATE_ID = 'template_uwfxwim';
+const EMAILJS_PUBLIC_KEY = '9C9Nr_-a3ZaKDIbMo';
+
+if (window.emailjs) {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+}
+
+const form = document.getElementById('membershipForm');
+const successCard = document.getElementById('successCard');
+const submitBtn = document.getElementById('submitBtn');
+
+function showError(fieldEl){
+  const wrapper = fieldEl.closest('.field');
+  if(wrapper) wrapper.classList.add('invalid');
+}
+function clearError(fieldEl){
+  const wrapper = fieldEl.closest('.field');
+  if(wrapper) wrapper.classList.remove('invalid');
+}
+
+form.addEventListener('input', (e) => {
+  if(e.target.matches('input,textarea')) clearError(e.target);
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  let valid = true;
+
+  ['nom','prenom','naissance','email','telephone'].forEach(id => {
+    const el = document.getElementById(id);
+    if(!el.value.trim()){ showError(el); valid = false; } else { clearError(el); }
+  });
+
+  const emailEl = document.getElementById('email');
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(emailEl.value && !emailPattern.test(emailEl.value)){
+    showError(emailEl); valid = false;
+  }
+
+  const nationalite = form.querySelector('input[name="nationalite"]:checked');
+  const natError = document.getElementById('nationaliteError');
+  if(!nationalite){ natError.style.display = 'block'; valid = false; } else { natError.style.display = 'none'; }
+
+  const rgpd = document.getElementById('rgpd');
+  const rgpdError = document.getElementById('rgpdError');
+  if(!rgpd.checked){ rgpdError.style.display = 'block'; valid = false; } else { rgpdError.style.display = 'none'; }
+
+  if(!valid){
+    form.querySelector('.invalid, #nationaliteError[style*="block"], #rgpdError[style*="block"]')
+      ?.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Envoi en cours...';
+
+  const domaineChecked = Array.from(form.querySelectorAll('input[name="domaine"]:checked')).map(i => i.value);
+
+  const entry = {
+    nom: document.getElementById('nom').value.trim(),
+    prenom: document.getElementById('prenom').value.trim(),
+    naissance: document.getElementById('naissance').value,
+    profession: document.getElementById('profession').value.trim(),
+    nationalite: nationalite.value,
+    adresse: document.getElementById('adresse').value.trim(),
+    ville: document.getElementById('ville').value.trim(),
+    codepostal: document.getElementById('codepostal').value.trim(),
+    email: emailEl.value.trim(),
+    telephone: document.getElementById('telephone').value.trim(),
+    connaissance: form.querySelector('input[name="connaissance"]:checked')?.value || '',
+    motivation: document.getElementById('motivation').value.trim(),
+    benevolat: form.querySelector('input[name="benevolat"]:checked')?.value || '',
+    domaine: domaineChecked,
+    dateEnvoi: new Date().toISOString()
+  };
+
+  const refCode = 'LNA-' + Date.now().toString(36).toUpperCase();
+
+  try {
+    await window.storage.set('adherent:' + refCode, JSON.stringify(entry), true);
+  } catch(err){
+    console.error('Erreur de stockage', err);
+  }
+
+  try {
+    if (window.emailjs) {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        nom: entry.nom,
+        prenom: entry.prenom,
+        naissance: entry.naissance,
+        profession: entry.profession || '—',
+        nationalite: entry.nationalite,
+        email: entry.email,
+        telephone: entry.telephone,
+        adresse: entry.adresse || '—',
+        ville: entry.ville || '—',
+        codepostal: entry.codepostal || '—',
+        connaissance: entry.connaissance || '—',
+        motivation: entry.motivation || '—',
+        benevolat: entry.benevolat || '—',
+        domaine: entry.domaine.length ? entry.domaine.join(', ') : '—',
+        refCode: refCode,
+        dateEnvoi: new Date(entry.dateEnvoi).toLocaleString('fr-FR')
+      });
+    }
+  } catch(err){
+    console.error('Erreur d\'envoi e-mail', err);
+  }
+
+  form.classList.add('hidden');
+  document.getElementById('refCode').textContent = refCode;
+  successCard.classList.remove('hidden');
+});
+</script>
+
+</body>
+</html>
